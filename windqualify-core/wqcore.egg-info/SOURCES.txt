@@ -1,0 +1,13 @@
+README.md
+pyproject.toml
+tests/test_analytics.py
+wqcore/__init__.py
+wqcore/analytics.py
+wqcore/service.py
+wqcore/settings.py
+wqcore/sources.py
+wqcore.egg-info/PKG-INFO
+wqcore.egg-info/SOURCES.txt
+wqcore.egg-info/dependency_links.txt
+wqcore.egg-info/requires.txt
+wqcore.egg-info/top_level.txt

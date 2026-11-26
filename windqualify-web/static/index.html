@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>windqualify — погода и качество воздуха</title>
+  <meta name="description" content="Погода, качество воздуха и экологические риски по выбранному городу.">
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="/static/img/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600;7..72,700&family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#view">К содержимому</a>
+  <header class="site-header">
+    <div class="header-card">
+      <div class="header-top">
+        <a class="logo" href="#/" aria-label="windqualify — на главную">
+          <svg class="logo-mark" viewBox="0 0 42 40" aria-hidden="true">
+            <circle cx="14" cy="13" r="13" fill="var(--cold-grey)"/>
+            <circle cx="28" cy="27" r="13" fill="var(--cold-black)" stroke="var(--line-strong)" stroke-width=".7"/>
+            <text x="14" y="13.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="var(--cold-black)">W</text>
+            <text x="28" y="27.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">Q</text>
+          </svg>
+          <span class="logo-word">windqualify</span>
+        </a>
+        <button class="city-pill" id="city-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="city-dialog">
+          <span class="ms">location_on</span>
+          <span id="city-name">Калининград</span>
+          <span class="ms">expand_more</span>
+        </button>
+        <div class="header-links">
+          <a href="#/map"><span class="ms">map</span><span class="hide-sm">Карта</span></a>
+          <a href="#/about"><span class="ms">info</span><span class="hide-sm">О проекте</span></a>
+          <button class="menu-button" id="menu-button" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span class="ms">menu</span></button>
+        </div>
+      </div>
+      <nav class="header-nav" id="nav" aria-label="Разделы">
+        <a href="#/" data-route="">Сводка</a>
+        <a href="#/forecast" data-route="forecast">Погода</a>
+        <a href="#/air" data-route="air">Воздух</a>
+        <a href="#/water" data-route="water">Вода</a>
+        <a href="#/garden" data-route="garden">Сад и огород</a>
+        <a href="#/risks" data-route="risks">Пожары и пыльца</a>
+        <a href="#/map" data-route="map">Карта</a>
+        <a href="#/about" data-route="about">О проекте</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col footer-brand">
+        <a class="logo" href="#/">
+          <svg class="logo-mark" viewBox="0 0 42 40" aria-hidden="true">
+            <circle cx="14" cy="13" r="13" fill="var(--cold-grey)"/>
+            <circle cx="28" cy="27" r="13" fill="var(--cold-black)" stroke="var(--line-strong)" stroke-width=".7"/>
+            <text x="14" y="13.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="var(--cold-black)">W</text>
+            <text x="28" y="27.5" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff">Q</text>
+          </svg>
+          <span class="logo-word">windqualify</span>
+        </a>
+        <p>Погода, качество воздуха и экологические риски по выбранному городу.</p>
+        <a class="btn btn-light" href="#/about">Методика и источники</a>
+        <a href="mailto:windqualify@evgenchick4434.uk">windqualify@evgenchick4434.uk</a>
+      </div>
+      <div class="footer-col">
+        <h4>Разделы</h4>
+        <a href="#/forecast">Погода</a>
+        <a href="#/air">Воздух</a>
+        <a href="#/water">Вода и купание</a>
+        <a href="#/garden">Сад и огород</a>
+        <a href="#/risks">Пожары, пыльца, самочувствие</a>
+      </div>
+      <div class="footer-col">
+        <h4>Проект</h4>
+        <a href="#/about">О проекте</a>
+        <a href="#/about/places">Где я выступал</a>
+        <a href="#/map">Карта</a>
+      </div>
+      <div class="footer-col">
+        <h4>Источники</h4>
+        <a href="https://openweathermap.org" target="_blank" rel="noopener">OpenWeather</a>
+        <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>
+        <a href="https://atmosphere.copernicus.eu" target="_blank" rel="noopener">Copernicus CAMS</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Показатели основаны на погодных и атмосферных моделях и не являются показаниями наземной станции. Официальные предупреждения публикуют Росгидромет и МЧС России.</p>
+      <p>© 2026 windqualify. Евгений Зарубин, Калининград.</p>
+    </div>
+  </footer>
+
+  <div class="dialog-backdrop" id="city-dialog" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="city-dialog-title" tabindex="-1">
+      <div class="dialog-head">
+        <h3 id="city-dialog-title">Ваш город</h3>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть"><span class="ms">close</span></button>
+      </div>
+      <form class="city-search" id="city-form">
+        <span class="ms">search</span>
+        <input id="city-input" type="search" aria-label="Название города" autocomplete="off" placeholder="Например, Казань или Vladivostok" maxlength="80" required>
+        <button class="btn btn-accent btn-small" type="submit">Найти город</button>
+      </form>
+      <p class="city-error" id="city-error" role="alert" hidden></p>
+      <div class="city-suggest" id="city-suggest" role="group" aria-label="Популярные города"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
