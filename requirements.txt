@@ -1,5 +1,0 @@
-aiogram
-requests
-bs4
-cerebras-cloud-sdk
-groq
